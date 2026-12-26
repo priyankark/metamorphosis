@@ -802,3 +802,10 @@ small {
     font-size: 10px;
   }
 }
+
+.pcOnly {display:flex;align-items:center;gap:.85em;font:700 clamp(11px,.9vw,15px)/1.4 Manrope,sans-serif;color:#fff9ec;margin:clamp(16px,3.4vh,45px) 0 14px;text-shadow:0 1px 6px #000}
+.pcOnly strong{color:var(--gold);text-transform:uppercase;letter-spacing:.12em;padding-right:.85em;border-right:1px solid #fbdfaa88}
+@media(max-height:600px){.pcOnly{margin:8px 0}}
+
+#intro .actions{margin-top:0}
+@media(max-aspect-ratio:1/1){#intro{top:46%}#intro .pcOnly{font-size:clamp(9px,2.75vw,13px)}#intro .discoveries{margin-top:2vh}}
