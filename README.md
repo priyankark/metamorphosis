@@ -1,6 +1,6 @@
 # Metamorphosis
 
-[Play in your browser](https://metamorphosis-emil.vercel.app/)
+[Play in your browser](https://metamorphosis-emil.vercel.app/) · [Astra Games listing](https://astra-games.ycombinator.com/g/metamorphosis-1yb)
 
 A short, first-person game inspired by Franz Kafka’s *The Metamorphosis*. One bedroom in Prague, one morning, three possible endings. You wake as Emil, a clerk who has become a mosquito. The missed train, Grete’s violin and an apple echo the novella. Emil, the private signal, flight and the endings are original to this adaptation.
 
@@ -54,3 +54,7 @@ The browser loads a single continuous mesh from `src/hand.bin`. `src/hand.js` ri
 To regenerate the mesh after a shape change, run `python3 -m pip install -r tools/requirements.txt` inside a Python 3.13 virtual environment and then `python3 tools/sculpt_hand.py`. This step is optional. With the development server running, `node tests/hand.mjs` captures the hand from multiple angles. `node tests/preview.mjs` uses ffmpeg to record a silent preview of the entrance and swat. Open `/tests/pose.html` on the development server to orbit the scene. Run `node tests/reach.mjs` to check the sleeves and hands against the doorway.
 
 Ending discoveries are saved in this browser when local storage is available. The title, pause, and ending screens track unique outcomes. Ending names stay hidden until discovered. Replay final choice keeps your recovered memories. Restart story returns to the blanket. Run `node tests/endings.mjs` for progress checks.
+
+## License
+
+The original source code is available under the [MIT License](LICENSE). The artwork, screenshots, audio and 3D assets are excluded from this license. Third-party libraries and fonts retain their own licenses.
