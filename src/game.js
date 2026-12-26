@@ -525,12 +525,25 @@ export async function createGame($, audio, end, isPlaying, lock) {
       f.normalize();
     }
     const best = entering ? null : nearest();
+    let brake = false;
     if (best && stage > 0 && $("assist").checked && fwd > 0.1 && !up) {
-      let dest = best.at.clone().sub(player).normalize();
-      if (f.dot(dest) > 0.79 && goalDist(best) > 0.35)
+      const dest = best.at.clone().sub(player).normalize();
+      const alignment = f.dot(dest);
+      // Holding forward at the window used to slide Emil along the wall and
+      // past the exit. Let a turn, strafe, climb or retreat break the hover.
+      brake =
+        best.k === "window" &&
+        goalDist(best) <= best.radius &&
+        alignment > 0 &&
+        Math.abs(right) < 0.35;
+      if (alignment > 0.79 && goalDist(best) > 0.35)
         f.lerp(dest, 0.76).normalize();
     }
     let desired = f.multiplyScalar(fwd).addScaledVector(side, right);
+    if (brake) {
+      desired.setScalar(0);
+      velocity.setScalar(0);
+    }
     if (stage > 0) desired.y += up;
     desired.clampLength(0, 1).multiplyScalar(stage === 0 ? 0.51 : 1.34);
     // The draft as the door swings open pushes Emil clear of Mother's path.
@@ -665,7 +678,11 @@ export async function createGame($, audio, end, isPlaying, lock) {
           ["○ ○ ─", "● ○ ─", "● ● ─"][knocks];
     }
     $("cue").textContent = outcome < 0 ? cue : "";
-    if (t > tipUntil)
+    // Once past the web, the exit prompt takes precedence over hazard tips.
+    if (near?.k === "window") {
+      tipUntil = t;
+      $("hint").textContent = "";
+    } else if (t > tipUntil)
       $("hint").textContent =
         outcome >= 0
           ? ""

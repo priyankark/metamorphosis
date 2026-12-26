@@ -95,9 +95,34 @@ await p.waitForFunction(
     document.querySelector("#goal").textContent === "Choose what remains",
 );
 console.log("Replay final choice opened");
+// Keep flying well beyond the old one-second interaction window. The assisted
+// approach must leave the exit usable, even as the web warning expires.
+for (let i = 0; i < 3; i++) {
+  await p.keyboard.press("q");
+  if (/leave the room/i.test(await p.innerText("#hint"))) break;
+}
+await p.waitForTimeout(1300);
+await p.keyboard.down("w");
+try {
+  await p
+    .locator("#cue")
+    .filter({ hasText: /leave the room/i })
+    .waitFor({
+      timeout: 14000,
+    });
+  assert.doesNotMatch(await p.innerText("#hint"), /silk/i);
+  await p.waitForTimeout(2400);
+  assert.match(await p.innerText("#cue"), /leave the room/i);
+} finally {
+  await p.keyboard.up("w");
+}
+await p.keyboard.press("e");
+await p.waitForSelector("#ending", { timeout: 22000 });
+assert.match(await p.innerText("#endingNo"), /ending 3 of 3/i);
+console.log("Window remained interactive and unlocked The morning train");
 await p.reload();
 await p.waitForFunction(() =>
-  document.querySelector("#homeProgress").textContent.includes("1 of 3"),
+  document.querySelector("#homeProgress").textContent.includes("2 of 3"),
 );
 console.log("Saved progress persisted after reload");
 assert.equal(errors.length, 0);
