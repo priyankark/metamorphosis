@@ -1,0 +1,110 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Metamorphosis · Mother</title>
+<style>
+  body {
+    margin: 0;
+    background: #180e08;
+    color: #ffeece;
+    overflow: hidden;
+  }
+  canvas {
+    cursor: grab;
+  }
+  canvas:active {
+    cursor: grabbing;
+  }
+  nav {
+    position: fixed;
+    bottom: 5%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button,
+  span {
+    font: 14px system-ui;
+    color: inherit;
+    text-shadow: 0 1px 4px black;
+  }
+  button {
+    padding: 9px 16px;
+    background: #180e08cc;
+    border: 1px solid #fed8;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #67452c;
+  }
+  span {
+    margin-right: 14px;
+  }
+</style>
+<div id="game"></div>
+<nav>
+  <span>Drag to orbit · Scroll to zoom</span><button>Front</button
+  ><button>Side</button><button>Below</button><button>Above</button
+  ><button>Entrance</button><button>Swat</button><button>Face</button>
+</nav>
+<script type="module">
+  import { setup } from "../src/render.js";
+  import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+  const { camera, world, renderer, draw } = await setup();
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enablePan = false;
+  controls.minDistance = 0.66;
+  controls.maxDistance = 3.4;
+  controls.minAzimuthAngle = Math.PI * 0.42;
+  controls.maxAzimuthAngle = Math.PI * 1.62;
+  controls.minPolarAngle = 0.18;
+  controls.maxPolarAngle = 2.62;
+  let start = -10,
+    swat = -10;
+  function view(i) {
+    const pos = [
+      [0.96, 1.85, 1.54],
+      [0.44, 1.65, 1.59],
+      [1.12, 0.77, 1.33],
+      [1.46, 2.43, 2.06],
+      [-0.47, 1.6, 0.18],
+      [1.57, 1.85, 0.48],
+      [0.35, 2.49, 1.81],
+    ][i];
+    camera.position.set(...pos);
+    controls.target.set(
+      ...(i === 4
+        ? [0.26, 1.48, 2.67]
+        : i === 5
+          ? [1.14, 1.61, 1.85]
+          : i === 6
+            ? [0.55, 2.52, 2.53]
+            : [1.4, 1.46, 2.29]),
+    );
+    controls.update();
+    swat = i === 5 ? performance.now() / 1000 : -10;
+    if (i !== 4) start = -10;
+    if (i === 4) {
+      world.update(0, 0, -1, false);
+      start = performance.now() / 1000;
+    }
+  }
+  document
+    .querySelectorAll("button")
+    .forEach((b, i) => (b.onclick = () => view(i)));
+  view(4);
+  world.update(0, 0, -1, false);
+  draw(0, 0, 0, 0, -1, false);
+  world.update(0, 5, -1, false);
+  renderer.setAnimationLoop((ms) => {
+    const t = ms / 1000,
+      phase = t - swat;
+    world.update(t - start, phase < 1.6 ? 6 : 5, phase, false);
+    controls.update();
+    draw(t, 0.38, 0, 0, -1, false);
+  });
+</script>

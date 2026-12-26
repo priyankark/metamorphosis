@@ -1,0 +1,15 @@
+node_modules/
+dist/
+masters/
+tests/*.jpg
+tests/*.log
+tests/*.wav
+tests/*.raw
+.DS_Store
+.venv/
+.vercel/
+.env
+.env.*
+tests/*.mp4
+__pycache__/
+*.pyc

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no"
+    />
+    <title>Metamorphosis · An insect simulator</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main id="game">
+      <div id="cover"></div>
+      <div id="motes"></div>
+      <div id="shade"></div>
+      <div id="home">
+        <div id="seal" class="fine">
+          <svg
+            viewBox="0 0 76 64"
+            width="62"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.2"
+          >
+            <g id="half">
+              <path
+                d="M36 20L27 9 21 7M35 24L25 19 19 13 3 11M34 28L18 28 5 34M35 30L27 39 24 54 17 59M36 26Q-2 35 8 47Q15 55 36 26ZM36 26Q13 47 8 42M25 35L16 35M19 40L14 45M37 17L34 11"
+              />
+            </g>
+            <use href="#half" transform="translate(76) scale(-1 1)" />
+            <path d="M38 2V19M38 32V57" />
+            <ellipse cx="38" cy="25" rx="3.5" ry="7" fill="currentColor" />
+            <circle cx="38" cy="17" r="2.5" fill="currentColor" />
+            <ellipse cx="38" cy="40" rx="1.5" ry="11" />
+          </svg>
+          <span>Prague <b>✦</b> 1915</span>
+        </div>
+        <section id="intro">
+          <div class="fine kicker"><i></i>An insect simulator</div>
+          <h1>Metamorphosis</h1>
+          <p>Yesterday, you were human.</p>
+          <div class="actions">
+            <button id="start" class="primary">
+              Begin <span data-icon="move"></span></button
+            ><button id="help">
+              <span data-icon="keyboard"></span>Controls
+            </button>
+          </div>
+          <div class="discoveries" id="homeProgress"></div>
+          <div id="error" role="alert"></div>
+        </section>
+        <footer>
+          <div><span data-icon="headphones"></span>Headphones recommended</div>
+          <em>Inspired by Franz Kafka’s <strong>The Metamorphosis</strong></em>
+        </footer>
+      </div>
+      <div id="hud" hidden>
+        <header>
+          <div class="fine" id="chapter"></div>
+          <div id="goal"></div>
+          <div id="task"></div>
+        </header>
+        <button id="recall" hidden></button>
+        <div id="pip"></div>
+        <div id="markers"></div>
+        <article id="memory" hidden>
+          My dear Emil,<br /><br />The pipes knocked twice last night, then once
+          for longer. I went to let you in before I remembered you were in
+          Vienna.<br /><br /><em>Mother</em>
+        </article>
+        <div id="cue"></div>
+        <div id="line"><small></small><span></span></div>
+        <div id="hint"></div>
+        <div id="meters">
+          <div class="fine" id="sense">Humanity</div>
+          <div id="bar"><i></i></div>
+        </div>
+        <div id="touch">
+          <div id="stick"><i></i></div>
+          <div id="pad">
+            <button data-k="Space">↑</button
+            ><button data-k="ShiftLeft">↓</button
+            ><button data-k="KeyE">E</button>
+          </div>
+        </div>
+      </div>
+      <div id="ending" hidden>
+        <div class="fine kicker" id="endingNo"></div>
+        <h2></h2>
+        <p></p>
+        <div class="discoveries" id="endProgress" aria-live="polite"></div>
+        <div class="actions">
+          <button id="retry" class="primary">Replay final choice</button
+          ><button id="again">Restart story</button
+          ><button id="back">Title screen</button>
+        </div>
+      </div>
+      <nav>
+        <button id="sound" aria-label="Mute" title="Sound (M)"></button
+        ><button
+          id="options"
+          aria-label="Settings"
+          title="Settings"
+          data-icon="sliders"
+        ></button
+        ><button
+          id="full"
+          title="Fullscreen (F)"
+          aria-label="Fullscreen"
+          data-icon="full"
+        ></button
+        ><button
+          id="pause"
+          title="Pause (Esc)"
+          aria-label="Pause"
+          data-icon="pause"
+          hidden
+        ></button>
+      </nav>
+      <dialog id="panel">
+        <div class="fine kicker">Metamorphosis</div>
+        <button id="close" data-icon="x" aria-label="Close"></button>
+        <h2></h2>
+        <div class="discoveries" id="pauseProgress"></div>
+        <div id="controls">
+          <div><span>Fly or walk</span><kbd>W A S D</kbd></div>
+          <div><span>Look around</span><kbd>Mouse / Drag / Arrows</kbd></div>
+          <div><span>Rise or descend</span><kbd>Space / Shift</kbd></div>
+          <div><span>Focus / cycle choices</span><kbd>Q</kbd></div>
+          <div><span>Interact or knock</span><kbd>E</kbd></div>
+          <div><span>Seek a memory</span><kbd>R</kbd></div>
+          <div><span>Pause</span><kbd>Esc</kbd></div>
+          <p>
+            Follow the golden diamond. Hold forward to fly where you look.
+            Settle on a surface to quiet your wings.
+          </p>
+          <p class="mobile">
+            Use the left stick to move. Drag the right side to look. Tap a
+            marker to face it. Use ↑ and ↓ to change height, and E to interact.
+          </p>
+        </div>
+        <div id="settings">
+          <label
+            >Sound level<input
+              type="range"
+              id="volume"
+              min="0"
+              max="100"
+              value="80"
+          /></label>
+          <label
+            >Music<input type="range" id="music" min="0" max="100" value="50"
+          /></label>
+          <label
+            >Look sensitivity<input
+              type="range"
+              id="sens"
+              min="20"
+              max="180"
+              value="80"
+          /></label>
+          <label>Subtitles<input type="checkbox" id="subs" checked /></label>
+          <label>Reduced motion<input type="checkbox" id="reduce" /></label>
+          <label
+            >Flight assistance<input type="checkbox" id="assist" checked
+          /></label>
+        </div>
+        <div class="actions">
+          <button id="ok" class="primary">Return</button
+          ><button id="switch">Controls</button
+          ><button id="quit">Quit to title</button>
+        </div>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
