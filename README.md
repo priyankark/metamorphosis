@@ -58,3 +58,15 @@ Ending discoveries are saved in this browser when local storage is available. Th
 ## License
 
 The original source code is available under the [MIT License](LICENSE). The artwork, screenshots, audio and 3D assets are excluded from this license. Third-party libraries and fonts retain their own licenses.
+
+## Site traffic
+
+The public Vercel site uses Vercel Web Analytics for page views. A visit can contribute to device, browser, country and referring site totals. The game reports its home URL without query strings or fragments. It skips analytics on local copies and previews, for Do Not Track or Global Privacy Control, and when an external referrer would disclose a path or query. The analytics integration sends no names, photos, inputs, saves or gameplay events. Blocking it does not affect play.
+
+Vercel builds supply the public analytics routes via `VITE_VERCEL_OBSERVABILITY_CLIENT_CONFIG`. A local build with no routing configuration leaves analytics inactive.
+
+## Player feedback
+
+Choose **Feedback** on the title or ending screen to send a private note to the creator. Select General, Bug or Idea, then write up to 1,200 characters. The form needs a connection to send. It keeps unsent text in memory until you reload or close the game. It sends the game, category, message and a random submission ID for retries. No display name or email is required.
+
+The browser uses the shared feedback endpoint in `src/feedback.js`. When hosting your own version, replace that endpoint with your own before publishing.

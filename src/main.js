@@ -1,3 +1,5 @@
+import { setupFeedback } from "./feedback.js";
+import "./traffic.js";
 import "./style.css";
 import { endings, endingProgress } from "./endings";
 import {
@@ -239,3 +241,5 @@ window.addEventListener("keydown", (e) => {
   )
     begin();
 });
+
+setupFeedback("metamorphosis");
